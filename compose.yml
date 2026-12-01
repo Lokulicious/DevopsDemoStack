@@ -1,0 +1,31 @@
+services:
+  db:
+    image: docker.io/library/postgres:18.7
+    env_file:
+      - ./Database/.env
+    volumes:
+      - database-data:/var/lib/postgresql
+      - ./Database/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./Database/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432" #leave empty if database should only be accessible through containers
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "devops" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+  api:
+    build:
+      context: ./DevOpsDemo
+      dockerfile: containerfile
+    image: localhost/devops-api:1.0
+    env_file:
+      - ./DevOpsDemo/.env.container
+    ports:
+      - "0.0.0.0:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  database-data:
