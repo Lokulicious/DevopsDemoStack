@@ -95,13 +95,14 @@ def get_recipe_from_db(recipe_id):
 
 
     diet = [row[0] for row in diet_records]
-    ingredients = {
-        name: {
+    ingredients = [
+        {
+            "name": name,
             "quantity": quantity,
-            "unity": unit
+            "unit": unit
         }
         for name, quantity, unit in ingredient_records
-    }
+    ]
 
 
     return Recipe(recipe_records[0][0],
