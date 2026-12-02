@@ -8,17 +8,24 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    
-    <h1>Recipe App</h1>
 
-    <input type="number" id="recipe-id" min="1" value="1">
-    <button id="searchButton">Search</button>
+    <h1>Recipe App</h1>
+    <div class="search-container">
+        <input type="number" id="recipe-id" min="1" value="1" placeholder="Recipe ID">
+        <button id="searchButton">Search</button>
+    </div>
 
     <section class="recipe-card">
         <h1 id="recipeTitle">title</h1>
         <p id="recipeCategory">category</p>
+
+        <h2>Diets</h2>
         <ul id="recipeDietList"></ul>
+        
+        <h2>Ingredients</h2>
         <ul id="recipeIngredients"></ul>
+
+        <h2>Instructions</h2>
         <p id="recipeInstructions">instructions</p>
     </section>
 

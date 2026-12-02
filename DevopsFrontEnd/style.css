@@ -8,12 +8,110 @@ body {
 #recipeTitle {
     font-size: 32px;
     color: #222222;
+    margin-top: 0;
 }
 
 .recipe-card {
     background-color: white;
-    padding: 24px;
-    margin-top: 10px;
+    padding: 32px;
+    margin: 24px auto;
+    max-width: 800px;
     border-radius: 12px;
-    filter: drop-shadow(8px 8px 5px);
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+#recipeCategory {
+    color: #777777;
+    font-size: 16px;
+}
+
+#recipeInstructions {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.recipe-card li {
+    padding: 5px 0;
+}
+
+.recipe-card h2 {
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 10px;
+    margin-top: 28px;
+}
+
+
+#searchButton {
+    background-color: #287b8c;
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#searchButton:hover {
+    background-color: #206573;
+}
+
+#searchButton:active {
+    transform: scale(0.97);
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+body > h1 {
+    text-align: center;
+    color: #233e45;
+}
+
+
+.recipe-id input {
+    width: 140px;
+    height: 44px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #233e45;
+    background-color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.recipe-id input:hover {
+    border-color: #a4cbd3;
+}
+
+.recipe-id input:focus {
+    border-color: #287b8c;
+    box-shadow: 0 0 0 4px rgba(40, 123, 140, 0.15);
+}
+
+.recipe-id input::placeholder {
+    color: #8b9da1;
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
 }
