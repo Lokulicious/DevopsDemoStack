@@ -27,5 +27,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  frontend:
+    build:
+      context: ./DevopsFrontEnd
+      dockerfile: Containerfile
+    image: localhost/devops-frontend:1.0
+    ports:
+      - "0.0.0.0:8080:80"
 volumes:
   database-data:
