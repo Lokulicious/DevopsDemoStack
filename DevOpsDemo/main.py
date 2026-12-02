@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from tools import database, recipe
-
+from fastapi.middleware.cors import CORSMiddleware
 
 
 
@@ -24,6 +24,13 @@ async def lifespan(app: FastAPI):
         database.disconnect_db()
 
 app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 async def root():
